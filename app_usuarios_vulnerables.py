@@ -77,7 +77,7 @@ MOTOCICLISTAS, PEATONES, CICLISTAS, OCUPANTES = (
     "Motociclistas", "Peatones", "Ciclistas", "Ocupantes de otros vehículos")
 GRUPOS = [MOTOCICLISTAS, PEATONES, CICLISTAS, OCUPANTES]
 VULNERABLES = [MOTOCICLISTAS, PEATONES, CICLISTAS]
-COLORES = {MOTOCICLISTAS: "#f1740e", PEATONES: "#eb6834", CICLISTAS: "#1baf7a", OCUPANTES: "#9b9a94"}
+COLORES = {MOTOCICLISTAS: "#940fb9", PEATONES: "#eb6834", CICLISTAS: "#1baf7a", OCUPANTES: "#9b9a94"}
 CORTOS = {MOTOCICLISTAS: "motociclistas", PEATONES: "peatones", CICLISTAS: "ciclistas", OCUPANTES: "otros"}
 
 REGION = {
@@ -125,7 +125,7 @@ sns.set_theme(style="whitegrid", rc={
     "font.family": "sans-serif", "font.sans-serif": ["Segoe UI", "Arial", "DejaVu Sans"],
     "text.color": TINTA, "axes.labelcolor": TINTA_2, "xtick.color": TINTA_2, "ytick.color": TINTA_2,
     "axes.edgecolor": EJE, "grid.color": REJILLA, "grid.linewidth": .7, "axes.linewidth": .8,
-    "axes.labelsize": 16, "xtick.labelsize": 14, "ytick.labelsize": 14, "legend.frameon": False, "legend.fontsize": 9,
+    "axes.labelsize": 10, "xtick.labelsize": 9, "ytick.labelsize": 9, "legend.frameon": False, "legend.fontsize": 9,
 })
 
 
@@ -595,7 +595,7 @@ def g_horas(datos, separar_dias=False):
     ax.set_xticks(range(0, 24, 3), [f"{h:02d}h" for h in range(0, 24, 3)])
     ax.yaxis.set_major_formatter(PercentFormatter(decimals=0))
     ax.grid(axis="x", visible=False)
-    sns.move_legend(ax, "center left", bbox_to_anchor=(0, 0.5), ncols=4, title=None, handlelength=1.4, fontsize=8.5)
+    sns.move_legend(ax, "upper left", bbox_to_anchor=(0, 1.13), ncols=4, title=None, handlelength=1.4, fontsize=8.5)
     _limpiar(ax)
     noche = base.groupby("grupo")["noche"].mean() * 100
     _encabezado(fig, titulo, "De noche (sombreado): " + ", ".join(f"{CORTOS[g]} {pct(noche[g], 0)}" for g in presentes))
