@@ -595,7 +595,7 @@ def g_horas(datos, separar_dias=False):
     ax.set_xticks(range(0, 24, 3), [f"{h:02d}h" for h in range(0, 24, 3)])
     ax.yaxis.set_major_formatter(PercentFormatter(decimals=0))
     ax.grid(axis="x", visible=False)
-    sns.move_legend(ax, "upper left", bbox_to_anchor=(0, 1.13), ncols=4, title=None, handlelength=1.4, fontsize=8.5)
+    sns.move_legend(ax, "center left", bbox_to_anchor=(0, 0.5), ncols=4, title=None, handlelength=1.4, fontsize=8.5)
     _limpiar(ax)
     noche = base.groupby("grupo")["noche"].mean() * 100
     _encabezado(fig, titulo, "De noche (sombreado): " + ", ".join(f"{CORTOS[g]} {pct(noche[g], 0)}" for g in presentes))
