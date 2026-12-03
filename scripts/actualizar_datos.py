@@ -15,8 +15,9 @@ import json
 import os
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
@@ -59,7 +60,7 @@ def main() -> None:
     datos.to_csv(app.ARCHIVO_LIMPIO, index=False, encoding="utf-8-sig")
 
     metadata = {
-        "actualizado": datetime.now(timezone.utc).astimezone().isoformat(timespec="minutes"),
+        "actualizado": datetime.now(ZoneInfo("America/Lima")).isoformat(timespec="minutes"),  # hora de Perú
         "archivo_fuente": excel.name,
         "sha256_fuente": firma,
         "filas_fuente": int(len(crudo)),

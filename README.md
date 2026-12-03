@@ -5,7 +5,7 @@ en el Perú (2021-2024) con **Seaborn**, la librería de visualización estadís
 
 **Curso:** Tecnologías Emergentes · **Datos:** Observatorio Nacional de Seguridad Vial (ONSV-MTC)
 
-- **Aplicativo en línea:** `https://TU-APP.streamlit.app` ← reemplazar después de publicar
+- **Aplicativo en línea:** https://usuarios-vulnerables-seaborn-bz2uqmynsdfi5xpyjzsjb3.streamlit.app/
 - **Cuaderno «desde cero» en Colab:** [abrir](https://colab.research.google.com/github/EduardoArevalo2004/usuarios-vulnerables-seaborn/blob/main/notebooks/01_desde_cero.ipynb)
 
 ![Arquitectura](docs/arquitectura.png)
