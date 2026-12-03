@@ -1,0 +1,12 @@
+[theme]
+primaryColor = "#256abf"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f3ef"
+textColor = "#0b0b0b"
+
+[server]
+# Al guardar el archivo .py, el aplicativo se vuelve a ejecutar solo (para personalizar en vivo)
+runOnSave = true
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,7 @@
+streamlit>=1.40
+seaborn>=0.13.2
+matplotlib>=3.8
+pandas>=2.1,<3   # Seaborn 0.13 mezcla colores y paneles con pandas 3
+numpy>=1.26
+scipy>=1.11
+openpyxl>=3.1

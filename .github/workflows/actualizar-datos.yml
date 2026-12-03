@@ -1,0 +1,54 @@
+# Actualiza los datos solo: cuando se sube un Excel nuevo a datos/fuente/,
+# cada lunes a las 7:00 (hora de Lima) o cuando se pulsa "Run workflow".
+name: Actualizar datos
+
+on:
+  push:
+    paths:
+      - "datos/fuente/**"
+      - "datos/config.json"
+  schedule:
+    - cron: "0 12 * * 1"   # lunes 12:00 UTC = 7:00 en Lima
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: "Regenerar aunque el Excel no haya cambiado"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar librerías
+        run: pip install -r requirements.txt
+
+      - name: Limpiar y generar el CSV
+        env:
+          DATOS_URL: ${{ vars.DATOS_URL }}          # opcional: enlace directo al Excel del ONSV
+          FORZAR: ${{ inputs.forzar || 'false' }}
+        run: python scripts/actualizar_datos.py
+
+      - name: Guardar los cambios en GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos/
+          if git diff --cached --quiet; then
+            echo "Sin cambios en los datos."
+          else
+            git commit -m "Datos actualizados automáticamente ($(date +'%Y-%m-%d'))"
+            git push
+          fi

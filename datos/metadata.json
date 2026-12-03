@@ -1,0 +1,19 @@
+{
+  "actualizado": "2026-12-03T12:30-05:00",
+  "archivo_fuente": "BBDD_ONSV_-_PERSONAS_2021-2025_preliminar.xlsx",
+  "sha256_fuente": "6bd03aa2b8918147f31d69c0be031d7011aa5e0df840bf0c05d111ef97b1373d",
+  "filas_fuente": 25412,
+  "fallecidos_limpio": 10070,
+  "anios": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "anios_excluidos": [
+    2025
+  ],
+  "generado_por": "a mano",
+  "repositorio": "",
+  "commit": ""
+}
