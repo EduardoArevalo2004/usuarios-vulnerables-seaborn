@@ -125,7 +125,7 @@ sns.set_theme(style="whitegrid", rc={
     "font.family": "sans-serif", "font.sans-serif": ["Segoe UI", "Arial", "DejaVu Sans"],
     "text.color": TINTA, "axes.labelcolor": TINTA_2, "xtick.color": TINTA_2, "ytick.color": TINTA_2,
     "axes.edgecolor": EJE, "grid.color": REJILLA, "grid.linewidth": .7, "axes.linewidth": .8,
-    "axes.labelsize": 10, "xtick.labelsize": 9, "ytick.labelsize": 9, "legend.frameon": False, "legend.fontsize": 9,
+    "axes.labelsize": 16, "xtick.labelsize": 14, "ytick.labelsize": 14, "legend.frameon": False, "legend.fontsize": 9,
 })
 
 
