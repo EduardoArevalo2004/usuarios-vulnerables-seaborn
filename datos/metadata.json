@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-03T12:30-05:00",
+  "actualizado": "2026-12-03T18:38+00:00",
   "archivo_fuente": "BBDD_ONSV_-_PERSONAS_2021-2025_preliminar.xlsx",
   "sha256_fuente": "6bd03aa2b8918147f31d69c0be031d7011aa5e0df840bf0c05d111ef97b1373d",
   "filas_fuente": 25412,
@@ -13,7 +13,7 @@
   "anios_excluidos": [
     2025
   ],
-  "generado_por": "a mano",
-  "repositorio": "",
-  "commit": ""
+  "generado_por": "GitHub Actions",
+  "repositorio": "EduardoArevalo2004/usuarios-vulnerables-seaborn",
+  "commit": "3248c4f6cb97c87c4ba2566f852ae60e1545d0a3"
 }
